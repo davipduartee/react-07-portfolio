@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* dark mode controlado pela classe .dark no <html> (ThemeContext) */
+@custom-variant dark (&:where(.dark, .dark *));
