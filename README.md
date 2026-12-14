@@ -1,25 +1,57 @@
-# Portfólio: Davi Duarte (Entregável 7, entrega parcial do projeto final)
+# Portfólio: Davi Duarte (Projeto Final)
 
-Portfólio pessoal em **React + React Router + Tailwind CSS**. Os projetos são carregados em tempo real da **API do GitHub**, e há tema claro/escuro com Context API.
+🔗 **Deploy:** https://react-07-portfolio.vercel.app
+📦 **Repositório:** https://github.com/davipduartee/react-07-portfolio
 
-> Status: **entrega parcial**. A navegação, o layout, a integração com a API e o tema estão funcionando. Ficam para as próximas entregas o formulário de contato, as animações, o deploy e a documentação final.
+Esse é o meu portfólio pessoal. Ele mostra quem eu sou, o que eu sei fazer e os meus projetos. A lista de projetos vem **em tempo real da API pública do GitHub**: quando eu subo um repositório novo, ele já aparece no site. O site tem tema claro e escuro e funciona bem no computador e no celular.
 
-## Como rodar
+## Prints de tela
 
-```bash
-npm install
-npm run dev
-```
+| Desktop | Mobile |
+|---|---|
+| ![Início no desktop](docs/desktop-home.png) | ![Início no celular](docs/mobile-home.png) |
+| ![Projetos no desktop](docs/desktop-projetos.png) | ![Projetos no celular](docs/mobile-projetos.png) |
 
-## Escopo do projeto
+## Tecnologias utilizadas
+
+- **React 19**, com componentes, hooks, Context API e o hook customizado `useFetch`
+- **React Router 7**, para as rotas, o `Layout` com `<Outlet />`, o `NavLink` e a página 404
+- **Tailwind CSS 4**, para o layout responsivo e o dark mode com `@custom-variant`
+- **Vite 8**, para o build e o servidor de desenvolvimento
+- **ESLint 9**, com as regras de hooks e de React Refresh
+- **API pública do GitHub**, no endpoint `/users/{user}/repos`
+- **Vercel**, para o deploy com SPA fallback
+
+## Funcionalidades
 
 | Página | Rota | Conteúdo |
 |---|---|---|
 | Início | `/` | apresentação e chamadas para ação |
-| Projetos | `/projetos` | repositórios públicos do GitHub, via API (loading, erro e vazio tratados) |
+| Projetos | `/projetos` | repositórios do GitHub via API, com os estados de carregando, erro e vazio tratados |
 | Sobre | `/sobre` | formação, experiência e habilidades |
-| Contato | `/contato` | link para o GitHub (formulário na próxima etapa) |
+| Contato | `/contato` | links de contato |
 | 404 | `*` | página não encontrada |
+
+O tema claro/escuro fica salvo no `localStorage`. Na primeira visita, o site segue o tema do sistema operacional.
+
+## Como rodar localmente
+
+Requisito: ter o Node.js 20 ou mais novo instalado.
+
+```bash
+git clone https://github.com/davipduartee/react-07-portfolio.git
+cd react-07-portfolio
+npm install
+npm run dev        # abre em http://localhost:5173
+```
+
+Outros comandos:
+
+```bash
+npm run lint       # roda o ESLint
+npm run build      # gera o build de produção na pasta dist/
+npm run preview    # serve o build localmente
+```
 
 ## Estrutura de pastas
 
@@ -27,34 +59,21 @@ npm run dev
 src/
 ├── components/   # peças reutilizáveis: Button, Card, Header, Footer, Layout, ThemeToggle
 ├── pages/        # uma tela por rota: Home, Projetos, Sobre, Contato, NaoEncontrada
-├── services/     # comunicação com APIs externas (api.js → GitHub)
+├── services/     # comunicação com a API do GitHub (api.js)
 ├── contexts/     # estado global (ThemeContext)
 ├── hooks/        # hooks customizados (useFetch)
 ├── App.jsx       # rotas
 └── main.jsx
 ```
 
-## O que foi feito
+## O que foi feito nesta entrega
 
-- **Parte 1:** estrutura de pastas `components`, `pages`, `services`, `contexts` e `hooks`, com o escopo definido acima.
-- **Parte 2:**
-  - React Router com `Layout` (Header, Footer e `<Outlet />`) e 4 páginas no menu, que usa `NavLink` para destacar a página ativa.
-  - `services/api.js` com as funções de fetch prontas (`buscarRepositorios`, `buscarPerfil`), que checam o `response.ok`.
-  - Hook `useFetch` com os estados `dados`, `carregando` e `erro`.
-  - Componentes base `Button` (variantes primary, secondary e outline, e prop `as` para virar `Link` ou `<a>`) e `Card`, estilizados com Tailwind.
-- **Parte 3 (desafio):** `ThemeContext` com Context API. O `ThemeProvider` guarda o tema, aplica a classe `dark` no `<html>` e **salva a preferência no `localStorage`**. Na primeira visita, segue o tema do sistema operacional. Qualquer componente acessa o tema com o hook `useTheme()`. O Tailwind usa `@custom-variant dark` para ativar as classes `dark:`.
+- **Parte 1: build e ESLint.** Configurei o ESLint (`eslint.config.js`) e corrigi o único erro que ele apontou, que era a prop `as: Componente` no `Button`. Agora o `npm run lint` e o `npm run build` rodam sem erros e sem avisos.
+- **Parte 2: deploy.** O site está publicado na Vercel. O arquivo `vercel.json` reescreve todas as rotas para o `index.html` (SPA fallback), então abrir direto `/projetos`, `/sobre` ou uma rota que não existe não dá 404 no servidor: o React Router assume. Também deixei o `public/_redirects` (`/* /index.html 200`) para o caso de publicar na Netlify. Testei em produção as rotas diretas, a API do GitHub e o layout no desktop e no celular.
+- **Parte 3: README.** Este documento.
 
-## Reflexão: por que separar pages, components e services?
+## Reflexão: qual o impacto de ter um projeto documentado e publicado no portfólio? Por que o README é a primeira coisa que um recrutador lê?
 
-Quando o projeto cresce, misturar tudo no mesmo arquivo deixa o código difícil de entender, de reaproveitar e de manter. Cada pasta tem **uma responsabilidade**:
+Um projeto que só roda na minha máquina não prova nada para quem está de fora. Já um projeto **publicado** mostra que eu sei levar uma ideia até o fim: escrever o código, corrigir os erros do build, configurar as rotas no servidor e colocar no ar. É o ciclo completo de desenvolvimento. O recrutador clica no link e vê funcionando na hora, sem precisar instalar nada. Isso passa muito mais confiança do que uma lista de tecnologias no currículo.
 
-- **`components/`**: peças de interface **reutilizáveis e genéricas** (`Button`, `Card`). Não sabem de onde vêm os dados nem em qual página estão. Um ajuste no `Button` vale para o site inteiro, o que mantém a consistência visual e evita duplicar código.
-- **`pages/`**: as **telas**, uma por rota. Elas **compõem** os componentes e decidem quais dados cada tela precisa. Olhando a pasta, já dá para entender o mapa do site.
-- **`services/`**: a **lógica de comunicação** com APIs (URLs, `fetch`, tratamento de erros HTTP e formatação dos dados). A interface não precisa saber como os dados chegam. Se a API mudar de endereço, se for preciso adicionar um token ou trocar `fetch` por `axios`, a mudança acontece num lugar só, sem mexer nas telas.
-
-Benefícios:
-- **Manutenção:** fica fácil saber onde procurar cada coisa e onde fazer cada mudança.
-- **Reutilização:** componentes e serviços são usados em várias páginas.
-- **Testes:** dá para testar os serviços sem interface e os componentes sem API.
-- **Trabalho em equipe:** pessoas diferentes mexem em camadas diferentes com menos conflito.
-- **Escalabilidade:** adicionar uma página nova é só criar um arquivo em `pages/` e uma rota.
+O **README** é a porta de entrada do repositório. É a primeira coisa que aparece no GitHub, e um recrutador tem poucos minutos para avaliar cada candidato, então ele não vai abrir arquivo por arquivo. Em poucos segundos, o README responde o que importa: o que o projeto faz, que tecnologias usa, como rodar e onde ver funcionando. Ele também mostra como eu me comunico. Um README claro e organizado mostra que eu penso em quem vai usar ou manter o código, e isso é essencial para trabalhar em equipe. Um projeto bom sem documentação passa despercebido. Um projeto documentado e publicado vira prova concreta do que eu sei fazer.
