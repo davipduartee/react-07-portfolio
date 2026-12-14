@@ -3,7 +3,8 @@ import Button from '../components/Button'
 
 function Home() {
   return (
-    <section className="flex flex-col items-start gap-6 py-12">
+    <section className="flex flex-col-reverse items-center gap-10 py-12 md:flex-row md:justify-between">
+      <div className="flex flex-col items-start gap-6">
       <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
         Disponível para projetos
       </span>
@@ -19,6 +20,12 @@ function Home() {
         <Button as={Link} to="/projetos">Ver projetos</Button>
         <Button as={Link} to="/contato" variant="outline">Fale comigo</Button>
       </div>
+      </div>
+      <img
+        src="/davi.jpg"
+        alt="Foto do Davi Duarte"
+        className="h-56 w-56 shrink-0 rounded-full object-cover object-top shadow-xl ring-4 ring-blue-600 md:h-80 md:w-80"
+      />
     </section>
   )
 }
